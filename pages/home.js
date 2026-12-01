@@ -3,6 +3,7 @@ import {
   contactForm,
   homeGallery,
   packageCard,
+  schoolPromo,
 } from "../src/components/index.js";
 import { packages } from "../src/data/rentals.js";
 import reviews from "../src/data/reviews.js";
@@ -23,6 +24,8 @@ export const body = md`
 # Make Your Next Party Magical
 
 Bounce House Kings provides bounce house and party equipment rentals in the greater Metro Detroit area. We take great pride in our service. We believe that the way you do anything is the way you do everything. Book with Bounce House Kings so we can help make your next party experience magical!
+
+${schoolPromo()}
 
 ${homeGallery()}
 

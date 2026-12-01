@@ -14,13 +14,16 @@ export const nav = () => html`
 		<div>
 			<a href="/contact">Contact</a>
 		</div>
+		<div class="secondary-nav">
+			<a href="/schools-nonprofits">Schools &amp; Nonprofits</a>
+		</div>
 	</nav>
 `
 
 nav.style = scss`
 	@media (min-width: 600px) {
 		body {
-			padding-top: 56px;
+			padding-top: 96px;
 		}
 	}
   
@@ -97,6 +100,34 @@ nav.style = scss`
 				@media (min-width: 600px) {
 					display: flex;
 				}
+			}
+		}
+
+		.secondary-nav {
+			grid-column: 1 / -1;
+			justify-self: center;
+
+			a {
+				color: var(--c-primary);
+				font-size: 0.9rem;
+				font-weight: 600;
+				padding: 0.25rem 0.75rem;
+			}
+		}
+
+		@media (max-width: 599px) {
+			grid-template-columns: 1fr 1fr;
+
+			> div:nth-child(1) {
+				grid-column: 1;
+			}
+
+			> div:nth-child(3) {
+				grid-column: 2;
+			}
+
+			> div:nth-child(2) {
+				display: none;
 			}
 		}
 	}

@@ -63,14 +63,24 @@ export const bookingForm = () => html`
 bookingForm.init = () => {
 	const bookingFormElement = document.querySelector('.booking-form')
 	if (bookingFormElement) {
+		const status = document.createElement('p')
+		status.setAttribute('role', 'alert')
+		bookingFormElement.append(status)
+
 		import('/src/api.js').then(({ write }) => {
-			bookingFormElement.addEventListener('submit', (e) => {
+			bookingFormElement.addEventListener('submit', async (e) => {
 				e.preventDefault()
 				const formData = new FormData(bookingFormElement)
 				const fields = Object.fromEntries(formData)
 				if (!fields.occupation) {
 					delete fields.occupation
-					write('Booking', fields)
+					status.textContent = ''
+					try {
+						await write('Booking', fields)
+					} catch (error) {
+						status.textContent = 'We couldn’t send your booking request. Please try again.'
+						console.error(error)
+					}
 				}
 			})
 		})

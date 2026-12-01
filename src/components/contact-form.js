@@ -41,14 +41,24 @@ export const contactForm = () => html`
 contactForm.init = () => {
 	const contactFormElement = document.querySelector('.contact-form')
 	if (contactFormElement) {
+		const status = document.createElement('p')
+		status.setAttribute('role', 'alert')
+		contactFormElement.append(status)
+
 		import('/src/api.js').then(({ write }) => {
-			contactFormElement.addEventListener('submit', (e) => {
+			contactFormElement.addEventListener('submit', async (e) => {
 				e.preventDefault()
 				const formData = new FormData(contactFormElement)
 				const fields = Object.fromEntries(formData)
 				if (!fields.occupation) {
 					delete fields.occupation
-					write('Contact', fields)
+					status.textContent = ''
+					try {
+						await write('Contact', fields)
+					} catch (error) {
+						status.textContent = 'We couldn’t send your message. Please try again.'
+						console.error(error)
+					}
 				}
 			})
 		})

@@ -6,7 +6,7 @@
 	},
 	"scripts": {
 		"dev": "cuirk dev",
-		"build": "cuirk build",
+		"build": "cuirk build && node -e \"require('fs').copyFileSync('dist/home/index.html', 'dist/index.html')\"",
 		"nuke": "rm -rf node_modules dist && npm i && npm run dev"
 	}
 }
